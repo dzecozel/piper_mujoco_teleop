@@ -1,0 +1,4 @@
+mujoco-py>=2.1.0
+mujoco>=2.3.0
+numpy>=1.19.0
+glfw>=2.5.0

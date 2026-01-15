@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<mujoco model="piper_scene">
+  <include file="piper_description.xml"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <size njmax="500" nconmax="100"/>
+
+  <default>
+    <geom condim="4" friction="1.5 1 0.01" margin="0.001" solref="0.02 1" solimp="0.9 0.95 0.001"/>
+    <joint damping="1.0" armature="0.01"/>
+  </default>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <global azimuth="150" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="307"/>
+    <texture name="ground" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" width="300" height="300"/>
+    <material name="ground" texture="ground" texuniform="true" texrepeat="5 5" reflectance="0.1"/>
+    <material name="box_mat" rgba="0.8 0.2 0.2 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <light pos="2 2 2" dir="-1 -1 -1" directional="true" diffuse="0.5 0.5 0.5"/>
+    
+    <geom name="floor" type="plane" size="2 2 0.1" pos="0 0 -0.1" material="ground" friction="1.2 0.2 0.05"/>
+    
+    <body name="table" pos="0.4 0 0">
+      <geom type="box" size="0.3 0.3 0.02" rgba="0.6 0.6 0.6 1" friction="1.2 0.2 0.05"/>
+    </body>
+    
+    <body name="target_box" pos="0.4 0 0.045">
+      <freejoint name="box_freejoint" />
+      <inertial pos="0 0 0" mass="0.2" diaginertia="0.0005 0.0005 0.0005"/>
+      <geom name="box_geom" type="box" size="0.02 0.02 0.02" material="box_mat" mass="0.2" friction="1.5 1 0.1" margin="0.001"/>
+    </body>
+    
+    <geom name="origin_marker" type="sphere" size="0.005" pos="0 0 0" rgba="1 1 1 0.5"/>
+
+    <camera name="third_person" mode="targetbody" target="table" pos="0.8 -0.8 0.8" fovy="45"/>
+    
+  </worldbody>
+
+  <!-- Removed a custom bias/filter actuator on the free box which could push the object unexpectedly.
+       Freebody damping is handled by default joint damping and contact parameters above. -->
+</mujoco>
